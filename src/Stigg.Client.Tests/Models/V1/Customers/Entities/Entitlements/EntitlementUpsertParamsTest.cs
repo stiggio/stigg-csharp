@@ -40,6 +40,7 @@ public class EntitlementUpsertParamsTest : TestBase
                     UsageLimit = 2000,
                 },
             ],
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
@@ -70,6 +71,7 @@ public class EntitlementUpsertParamsTest : TestBase
                 UsageLimit = 2000,
             },
         ];
+        string expectedResourceID = "resourceId";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
@@ -79,6 +81,7 @@ public class EntitlementUpsertParamsTest : TestBase
         {
             Assert.Equal(expectedEntityEntitlements[i], parameters.EntityEntitlements[i]);
         }
+        Assert.Equal(expectedResourceID, parameters.ResourceID);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -116,6 +119,8 @@ public class EntitlementUpsertParamsTest : TestBase
             ],
         };
 
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -155,10 +160,13 @@ public class EntitlementUpsertParamsTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
+            ResourceID = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
 
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -196,13 +204,16 @@ public class EntitlementUpsertParamsTest : TestBase
                     UsageLimit = 2000,
                 },
             ],
+            ResourceID = "resourceId",
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
             TestBase.UrisEqual(
-                new Uri("https://edge.api.stigg.io/api/v1/customers/id/entities/entitlements"),
+                new Uri(
+                    "https://edge.api.stigg.io/api/v1/customers/id/entities/entitlements?resourceId=resourceId"
+                ),
                 url
             )
         );
@@ -281,6 +292,7 @@ public class EntitlementUpsertParamsTest : TestBase
                     UsageLimit = 2000,
                 },
             ],
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

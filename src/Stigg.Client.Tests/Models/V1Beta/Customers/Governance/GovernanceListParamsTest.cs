@@ -25,6 +25,7 @@ public class GovernanceListParamsTest : TestBase
             Limit = 1,
             MinUtilization = 0,
             Order = Order.Asc,
+            ResourceID = "resourceId",
             Scope = Scope.All,
             SortBy = SortBy.Utilization,
             XAccountID = "X-ACCOUNT-ID",
@@ -41,6 +42,7 @@ public class GovernanceListParamsTest : TestBase
         long expectedLimit = 1;
         double expectedMinUtilization = 0;
         ApiEnum<string, Order> expectedOrder = Order.Asc;
+        string expectedResourceID = "resourceId";
         ApiEnum<string, Scope> expectedScope = Scope.All;
         ApiEnum<string, SortBy> expectedSortBy = SortBy.Utilization;
         string expectedXAccountID = "X-ACCOUNT-ID";
@@ -71,6 +73,7 @@ public class GovernanceListParamsTest : TestBase
         Assert.Equal(expectedLimit, parameters.Limit);
         Assert.Equal(expectedMinUtilization, parameters.MinUtilization);
         Assert.Equal(expectedOrder, parameters.Order);
+        Assert.Equal(expectedResourceID, parameters.ResourceID);
         Assert.Equal(expectedScope, parameters.Scope);
         Assert.Equal(expectedSortBy, parameters.SortBy);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
@@ -100,6 +103,8 @@ public class GovernanceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("minUtilization"));
         Assert.Null(parameters.Order);
         Assert.False(parameters.RawQueryData.ContainsKey("order"));
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.Scope);
         Assert.False(parameters.RawQueryData.ContainsKey("scope"));
         Assert.Null(parameters.SortBy);
@@ -127,6 +132,7 @@ public class GovernanceListParamsTest : TestBase
             Limit = null,
             MinUtilization = null,
             Order = null,
+            ResourceID = null,
             Scope = null,
             SortBy = null,
             XAccountID = null,
@@ -151,6 +157,8 @@ public class GovernanceListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("minUtilization"));
         Assert.Null(parameters.Order);
         Assert.False(parameters.RawQueryData.ContainsKey("order"));
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.Scope);
         Assert.False(parameters.RawQueryData.ContainsKey("scope"));
         Assert.Null(parameters.SortBy);
@@ -176,6 +184,7 @@ public class GovernanceListParamsTest : TestBase
             Limit = 1,
             MinUtilization = 0,
             Order = Order.Asc,
+            ResourceID = "resourceId",
             Scope = Scope.All,
             SortBy = SortBy.Utilization,
         };
@@ -185,7 +194,7 @@ public class GovernanceListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://edge.api.stigg.io/api/v1-beta/customers/id/governance?after=after&before=before&currencyIds=string&entityIdSearch=x&entityTypeIds=string&featureIds=string&limit=1&minUtilization=0&order=asc&scope=all&sortBy=utilization"
+                    "https://edge.api.stigg.io/api/v1-beta/customers/id/governance?after=after&before=before&currencyIds=string&entityIdSearch=x&entityTypeIds=string&featureIds=string&limit=1&minUtilization=0&order=asc&resourceId=resourceId&scope=all&sortBy=utilization"
                 ),
                 url
             )
@@ -224,6 +233,7 @@ public class GovernanceListParamsTest : TestBase
             Limit = 1,
             MinUtilization = 0,
             Order = Order.Asc,
+            ResourceID = "resourceId",
             Scope = Scope.All,
             SortBy = SortBy.Utilization,
             XAccountID = "X-ACCOUNT-ID",

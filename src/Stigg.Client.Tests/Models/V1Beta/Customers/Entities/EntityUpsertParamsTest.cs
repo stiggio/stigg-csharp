@@ -36,6 +36,7 @@ public class EntityUpsertParamsTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "email", "john@acme.com" } },
                 },
             ],
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
@@ -62,6 +63,7 @@ public class EntityUpsertParamsTest : TestBase
                 Metadata = new Dictionary<string, string>() { { "email", "john@acme.com" } },
             },
         ];
+        string expectedResourceID = "resourceId";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
@@ -71,6 +73,7 @@ public class EntityUpsertParamsTest : TestBase
         {
             Assert.Equal(expectedEntities[i], parameters.Entities[i]);
         }
+        Assert.Equal(expectedResourceID, parameters.ResourceID);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -104,6 +107,8 @@ public class EntityUpsertParamsTest : TestBase
             ],
         };
 
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -139,10 +144,13 @@ public class EntityUpsertParamsTest : TestBase
             ],
 
             // Null should be interpreted as omitted for these properties
+            ResourceID = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
 
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -176,13 +184,16 @@ public class EntityUpsertParamsTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "email", "john@acme.com" } },
                 },
             ],
+            ResourceID = "resourceId",
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
             TestBase.UrisEqual(
-                new Uri("https://edge.api.stigg.io/api/v1-beta/customers/id/entities"),
+                new Uri(
+                    "https://edge.api.stigg.io/api/v1-beta/customers/id/entities?resourceId=resourceId"
+                ),
                 url
             )
         );
@@ -253,6 +264,7 @@ public class EntityUpsertParamsTest : TestBase
                     Metadata = new Dictionary<string, string>() { { "email", "john@acme.com" } },
                 },
             ],
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

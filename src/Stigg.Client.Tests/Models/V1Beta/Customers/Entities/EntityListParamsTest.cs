@@ -20,6 +20,7 @@ public class EntityListParamsTest : TestBase
             EntityTypeID = "entityTypeId",
             IncludeArchived = IncludeArchived.True,
             Limit = 1,
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
@@ -30,6 +31,7 @@ public class EntityListParamsTest : TestBase
         string expectedEntityTypeID = "entityTypeId";
         ApiEnum<string, IncludeArchived> expectedIncludeArchived = IncludeArchived.True;
         long expectedLimit = 1;
+        string expectedResourceID = "resourceId";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
@@ -39,6 +41,7 @@ public class EntityListParamsTest : TestBase
         Assert.Equal(expectedEntityTypeID, parameters.EntityTypeID);
         Assert.Equal(expectedIncludeArchived, parameters.IncludeArchived);
         Assert.Equal(expectedLimit, parameters.Limit);
+        Assert.Equal(expectedResourceID, parameters.ResourceID);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -58,6 +61,8 @@ public class EntityListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("includeArchived"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -77,6 +82,7 @@ public class EntityListParamsTest : TestBase
             EntityTypeID = null,
             IncludeArchived = null,
             Limit = null,
+            ResourceID = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
@@ -91,6 +97,8 @@ public class EntityListParamsTest : TestBase
         Assert.False(parameters.RawQueryData.ContainsKey("includeArchived"));
         Assert.Null(parameters.Limit);
         Assert.False(parameters.RawQueryData.ContainsKey("limit"));
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -108,6 +116,7 @@ public class EntityListParamsTest : TestBase
             EntityTypeID = "entityTypeId",
             IncludeArchived = IncludeArchived.True,
             Limit = 1,
+            ResourceID = "resourceId",
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
@@ -115,7 +124,7 @@ public class EntityListParamsTest : TestBase
         Assert.True(
             TestBase.UrisEqual(
                 new Uri(
-                    "https://edge.api.stigg.io/api/v1-beta/customers/id/entities?after=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&before=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&entityTypeId=entityTypeId&includeArchived=true&limit=1"
+                    "https://edge.api.stigg.io/api/v1-beta/customers/id/entities?after=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&before=182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e&entityTypeId=entityTypeId&includeArchived=true&limit=1&resourceId=resourceId"
                 ),
                 url
             )
@@ -150,6 +159,7 @@ public class EntityListParamsTest : TestBase
             EntityTypeID = "entityTypeId",
             IncludeArchived = IncludeArchived.True,
             Limit = 1,
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

@@ -13,17 +13,20 @@ public class EntityRetrieveParamsTest : TestBase
         {
             ID = "id",
             EntityID = "x",
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
 
         string expectedID = "id";
         string expectedEntityID = "x";
+        string expectedResourceID = "resourceId";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
         Assert.Equal(expectedID, parameters.ID);
         Assert.Equal(expectedEntityID, parameters.EntityID);
+        Assert.Equal(expectedResourceID, parameters.ResourceID);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -33,6 +36,8 @@ public class EntityRetrieveParamsTest : TestBase
     {
         var parameters = new EntityRetrieveParams { ID = "id", EntityID = "x" };
 
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -48,10 +53,13 @@ public class EntityRetrieveParamsTest : TestBase
             EntityID = "x",
 
             // Null should be interpreted as omitted for these properties
+            ResourceID = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
 
+        Assert.Null(parameters.ResourceID);
+        Assert.False(parameters.RawQueryData.ContainsKey("resourceId"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -61,13 +69,20 @@ public class EntityRetrieveParamsTest : TestBase
     [Fact]
     public void Url_Works()
     {
-        EntityRetrieveParams parameters = new() { ID = "id", EntityID = "x" };
+        EntityRetrieveParams parameters = new()
+        {
+            ID = "id",
+            EntityID = "x",
+            ResourceID = "resourceId",
+        };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
 
         Assert.True(
             TestBase.UrisEqual(
-                new Uri("https://edge.api.stigg.io/api/v1/customers/id/entities/x"),
+                new Uri(
+                    "https://edge.api.stigg.io/api/v1/customers/id/entities/x?resourceId=resourceId"
+                ),
                 url
             )
         );
@@ -98,6 +113,7 @@ public class EntityRetrieveParamsTest : TestBase
         {
             ID = "id",
             EntityID = "x",
+            ResourceID = "resourceId",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

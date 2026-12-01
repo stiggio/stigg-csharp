@@ -149,6 +149,28 @@ public record class EntitlementListParams : ParamsBase
         }
     }
 
+    /// <summary>
+    /// The customer's resource (subscription) whose own governance tree to use.
+    /// Omit to use the customer's tree.
+    /// </summary>
+    public string? ResourceID
+    {
+        get
+        {
+            this._rawQueryData.Freeze();
+            return this._rawQueryData.GetNullableClass<string>("resourceId");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawQueryData.Set("resourceId", value);
+        }
+    }
+
     public string? XAccountID
     {
         get
