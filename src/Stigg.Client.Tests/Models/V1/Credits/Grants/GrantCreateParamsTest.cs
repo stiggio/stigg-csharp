@@ -43,6 +43,7 @@ public class GrantCreateParamsTest : TestBase
             PaymentCollectionMethod = PaymentCollectionMethod.Charge,
             Priority = 0,
             ResourceID = "resourceId",
+            IdempotencyKey = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
@@ -76,6 +77,7 @@ public class GrantCreateParamsTest : TestBase
             PaymentCollectionMethod.Charge;
         long expectedPriority = 0;
         string expectedResourceID = "resourceId";
+        string expectedIdempotencyKey = "Idempotency-Key";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
@@ -101,6 +103,7 @@ public class GrantCreateParamsTest : TestBase
         Assert.Equal(expectedPaymentCollectionMethod, parameters.PaymentCollectionMethod);
         Assert.Equal(expectedPriority, parameters.Priority);
         Assert.Equal(expectedResourceID, parameters.ResourceID);
+        Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -137,6 +140,8 @@ public class GrantCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("priority"));
         Assert.Null(parameters.ResourceID);
         Assert.False(parameters.RawBodyData.ContainsKey("resourceId"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -165,6 +170,7 @@ public class GrantCreateParamsTest : TestBase
             PaymentCollectionMethod = null,
             Priority = null,
             ResourceID = null,
+            IdempotencyKey = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
@@ -189,6 +195,8 @@ public class GrantCreateParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("priority"));
         Assert.Null(parameters.ResourceID);
         Assert.False(parameters.RawBodyData.ContainsKey("resourceId"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -225,12 +233,14 @@ public class GrantCreateParamsTest : TestBase
             CustomerID = "customerId",
             DisplayName = "displayName",
             GrantType = GrantType.Paid,
+            IdempotencyKey = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
 
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
+        Assert.Equal(["Idempotency-Key"], requestMessage.Headers.GetValues("Idempotency-Key"));
         Assert.Equal(["X-ACCOUNT-ID"], requestMessage.Headers.GetValues("X-ACCOUNT-ID"));
         Assert.Equal(["X-ENVIRONMENT-ID"], requestMessage.Headers.GetValues("X-ENVIRONMENT-ID"));
     }
@@ -268,6 +278,7 @@ public class GrantCreateParamsTest : TestBase
             PaymentCollectionMethod = PaymentCollectionMethod.Charge,
             Priority = 0,
             ResourceID = "resourceId",
+            IdempotencyKey = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

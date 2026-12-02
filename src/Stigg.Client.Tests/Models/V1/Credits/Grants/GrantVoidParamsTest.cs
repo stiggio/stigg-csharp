@@ -12,15 +12,18 @@ public class GrantVoidParamsTest : TestBase
         var parameters = new GrantVoidParams
         {
             ID = "x",
+            IdempotencyKey = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
 
         string expectedID = "x";
+        string expectedIdempotencyKey = "Idempotency-Key";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
         Assert.Equal(expectedID, parameters.ID);
+        Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -30,6 +33,8 @@ public class GrantVoidParamsTest : TestBase
     {
         var parameters = new GrantVoidParams { ID = "x" };
 
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -44,10 +49,13 @@ public class GrantVoidParamsTest : TestBase
             ID = "x",
 
             // Null should be interpreted as omitted for these properties
+            IdempotencyKey = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
 
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -76,12 +84,14 @@ public class GrantVoidParamsTest : TestBase
         GrantVoidParams parameters = new()
         {
             ID = "x",
+            IdempotencyKey = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
 
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
+        Assert.Equal(["Idempotency-Key"], requestMessage.Headers.GetValues("Idempotency-Key"));
         Assert.Equal(["X-ACCOUNT-ID"], requestMessage.Headers.GetValues("X-ACCOUNT-ID"));
         Assert.Equal(["X-ENVIRONMENT-ID"], requestMessage.Headers.GetValues("X-ENVIRONMENT-ID"));
     }
@@ -92,6 +102,7 @@ public class GrantVoidParamsTest : TestBase
         var parameters = new GrantVoidParams
         {
             ID = "x",
+            IdempotencyKey = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

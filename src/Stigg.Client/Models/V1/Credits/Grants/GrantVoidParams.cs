@@ -19,6 +19,24 @@ public record class GrantVoidParams : ParamsBase
 {
     public string? ID { get; init; }
 
+    public string? IdempotencyKey
+    {
+        get
+        {
+            this._rawHeaderData.Freeze();
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawHeaderData.Set("Idempotency-Key", value);
+        }
+    }
+
     public string? XAccountID
     {
         get
