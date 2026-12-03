@@ -16,7 +16,6 @@ public class ConsumptionServiceTest : TestBase
                 Amount = 1,
                 CurrencyID = "currencyId",
                 CustomerID = "customerId",
-                IdempotencyKey = "x",
             },
             TestContext.Current.CancellationToken
         );

@@ -200,7 +200,7 @@ public record class ConsumptionConsumeAsyncParams : ParamsBase
 }
 
 /// <summary>
-/// Request body for consuming credits directly from a wallet
+/// A single credit consumption in an asynchronous batch
 /// </summary>
 [JsonConverter(
     typeof(JsonModelConverter<

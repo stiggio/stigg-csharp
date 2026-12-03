@@ -17,10 +17,11 @@ public class ConsumptionConsumeParamsTest : TestBase
             Amount = 1,
             CurrencyID = "currencyId",
             CustomerID = "customerId",
-            IdempotencyKey = "x",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Dimensions = new Dictionary<string, Dimension>() { { "foo", "string" } },
+            IdempotencyKey = "x",
             ResourceID = "resourceId",
+            IdempotencyKeyValue = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
@@ -28,17 +29,17 @@ public class ConsumptionConsumeParamsTest : TestBase
         double expectedAmount = 1;
         string expectedCurrencyID = "currencyId";
         string expectedCustomerID = "customerId";
-        string expectedIdempotencyKey = "x";
         DateTimeOffset expectedCreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z");
         Dictionary<string, Dimension> expectedDimensions = new() { { "foo", "string" } };
+        string expectedIdempotencyKey = "x";
         string expectedResourceID = "resourceId";
+        string expectedIdempotencyKeyValue = "Idempotency-Key";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
         Assert.Equal(expectedAmount, parameters.Amount);
         Assert.Equal(expectedCurrencyID, parameters.CurrencyID);
         Assert.Equal(expectedCustomerID, parameters.CustomerID);
-        Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedCreatedAt, parameters.CreatedAt);
         Assert.NotNull(parameters.Dimensions);
         Assert.Equal(expectedDimensions.Count, parameters.Dimensions.Count);
@@ -48,7 +49,9 @@ public class ConsumptionConsumeParamsTest : TestBase
 
             Assert.Equal(value, parameters.Dimensions[item.Key]);
         }
+        Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedResourceID, parameters.ResourceID);
+        Assert.Equal(expectedIdempotencyKeyValue, parameters.IdempotencyKeyValue);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -61,15 +64,18 @@ public class ConsumptionConsumeParamsTest : TestBase
             Amount = 1,
             CurrencyID = "currencyId",
             CustomerID = "customerId",
-            IdempotencyKey = "x",
         };
 
         Assert.Null(parameters.CreatedAt);
         Assert.False(parameters.RawBodyData.ContainsKey("createdAt"));
         Assert.Null(parameters.Dimensions);
         Assert.False(parameters.RawBodyData.ContainsKey("dimensions"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("idempotencyKey"));
         Assert.Null(parameters.ResourceID);
         Assert.False(parameters.RawBodyData.ContainsKey("resourceId"));
+        Assert.Null(parameters.IdempotencyKeyValue);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -84,12 +90,13 @@ public class ConsumptionConsumeParamsTest : TestBase
             Amount = 1,
             CurrencyID = "currencyId",
             CustomerID = "customerId",
-            IdempotencyKey = "x",
 
             // Null should be interpreted as omitted for these properties
             CreatedAt = null,
             Dimensions = null,
+            IdempotencyKey = null,
             ResourceID = null,
+            IdempotencyKeyValue = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
@@ -98,8 +105,12 @@ public class ConsumptionConsumeParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("createdAt"));
         Assert.Null(parameters.Dimensions);
         Assert.False(parameters.RawBodyData.ContainsKey("dimensions"));
+        Assert.Null(parameters.IdempotencyKey);
+        Assert.False(parameters.RawBodyData.ContainsKey("idempotencyKey"));
         Assert.Null(parameters.ResourceID);
         Assert.False(parameters.RawBodyData.ContainsKey("resourceId"));
+        Assert.Null(parameters.IdempotencyKeyValue);
+        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -114,7 +125,6 @@ public class ConsumptionConsumeParamsTest : TestBase
             Amount = 1,
             CurrencyID = "currencyId",
             CustomerID = "customerId",
-            IdempotencyKey = "x",
         };
 
         var url = parameters.Url(new() { ApiKey = "My API Key" });
@@ -133,13 +143,14 @@ public class ConsumptionConsumeParamsTest : TestBase
             Amount = 1,
             CurrencyID = "currencyId",
             CustomerID = "customerId",
-            IdempotencyKey = "x",
+            IdempotencyKeyValue = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
 
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
+        Assert.Equal(["Idempotency-Key"], requestMessage.Headers.GetValues("Idempotency-Key"));
         Assert.Equal(["X-ACCOUNT-ID"], requestMessage.Headers.GetValues("X-ACCOUNT-ID"));
         Assert.Equal(["X-ENVIRONMENT-ID"], requestMessage.Headers.GetValues("X-ENVIRONMENT-ID"));
     }
@@ -152,10 +163,11 @@ public class ConsumptionConsumeParamsTest : TestBase
             Amount = 1,
             CurrencyID = "currencyId",
             CustomerID = "customerId",
-            IdempotencyKey = "x",
             CreatedAt = DateTimeOffset.Parse("2019-12-27T18:11:19.117Z"),
             Dimensions = new Dictionary<string, Dimension>() { { "foo", "string" } },
+            IdempotencyKey = "x",
             ResourceID = "resourceId",
+            IdempotencyKeyValue = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

@@ -67,19 +67,6 @@ public record class ConsumptionConsumeParams : ParamsBase
     }
 
     /// <summary>
-    /// A unique key used to deduplicate the consumption (required)
-    /// </summary>
-    public required string IdempotencyKey
-    {
-        get
-        {
-            this._rawBodyData.Freeze();
-            return this._rawBodyData.GetNotNullClass<string>("idempotencyKey");
-        }
-        init { this._rawBodyData.Set("idempotencyKey", value); }
-    }
-
-    /// <summary>
     /// Optional timestamp the consumption is attributed to
     /// </summary>
     public DateTimeOffset? CreatedAt
@@ -127,6 +114,29 @@ public record class ConsumptionConsumeParams : ParamsBase
     }
 
     /// <summary>
+    /// Deprecated: send the Idempotency-Key header instead. A unique key used to
+    /// deduplicate the consumption. A request must send this key or the header.
+    /// </summary>
+    [Obsolete("deprecated")]
+    public string? IdempotencyKey
+    {
+        get
+        {
+            this._rawBodyData.Freeze();
+            return this._rawBodyData.GetNullableClass<string>("idempotencyKey");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawBodyData.Set("idempotencyKey", value);
+        }
+    }
+
+    /// <summary>
     /// Optional resource the consumption is attributed to
     /// </summary>
     public string? ResourceID
@@ -144,6 +154,24 @@ public record class ConsumptionConsumeParams : ParamsBase
             }
 
             this._rawBodyData.Set("resourceId", value);
+        }
+    }
+
+    public string? IdempotencyKeyValue
+    {
+        get
+        {
+            this._rawHeaderData.Freeze();
+            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
+        }
+        init
+        {
+            if (value == null)
+            {
+                return;
+            }
+
+            this._rawHeaderData.Set("Idempotency-Key", value);
         }
     }
 
