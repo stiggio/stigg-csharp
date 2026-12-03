@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.4](https://github.com/stiggio/stigg-csharp/compare/v0.13.3...v0.13.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([2cc5037](https://github.com/stiggio/stigg-csharp/commit/2cc50370fc190c04bfb75797a26aa53b3a5eeab0))
+* sync OpenAPI spec from stigg-api ([b871f69](https://github.com/stiggio/stigg-csharp/commit/b871f690c1d87baa89d495593149a65ae5b09ede))
+
 ## [0.13.3](https://github.com/stiggio/stigg-csharp/compare/v0.13.2...v0.13.3) (2026-11-25)
 
 
