@@ -76,7 +76,10 @@ public record class CreditGetUsageParams : ParamsBase
     }
 
     /// <summary>
-    /// Filter by currency ID
+    /// Filter by currency ID. Optional. When omitted, defaults to the oldest active
+    /// currency in the environment by creation date. Archived currencies are excluded
+    /// from the default. If the default currency has no usage for this customer,
+    /// `series` is empty. The response's `currency` field shows which currency was used
     /// </summary>
     public string? CurrencyID
     {
