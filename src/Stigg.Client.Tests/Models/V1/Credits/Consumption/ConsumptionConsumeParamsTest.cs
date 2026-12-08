@@ -21,7 +21,6 @@ public class ConsumptionConsumeParamsTest : TestBase
             Dimensions = new Dictionary<string, Dimension>() { { "foo", "string" } },
             IdempotencyKey = "x",
             ResourceID = "resourceId",
-            IdempotencyKeyValue = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
@@ -33,7 +32,6 @@ public class ConsumptionConsumeParamsTest : TestBase
         Dictionary<string, Dimension> expectedDimensions = new() { { "foo", "string" } };
         string expectedIdempotencyKey = "x";
         string expectedResourceID = "resourceId";
-        string expectedIdempotencyKeyValue = "Idempotency-Key";
         string expectedXAccountID = "X-ACCOUNT-ID";
         string expectedXEnvironmentID = "X-ENVIRONMENT-ID";
 
@@ -51,7 +49,6 @@ public class ConsumptionConsumeParamsTest : TestBase
         }
         Assert.Equal(expectedIdempotencyKey, parameters.IdempotencyKey);
         Assert.Equal(expectedResourceID, parameters.ResourceID);
-        Assert.Equal(expectedIdempotencyKeyValue, parameters.IdempotencyKeyValue);
         Assert.Equal(expectedXAccountID, parameters.XAccountID);
         Assert.Equal(expectedXEnvironmentID, parameters.XEnvironmentID);
     }
@@ -74,8 +71,6 @@ public class ConsumptionConsumeParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("idempotencyKey"));
         Assert.Null(parameters.ResourceID);
         Assert.False(parameters.RawBodyData.ContainsKey("resourceId"));
-        Assert.Null(parameters.IdempotencyKeyValue);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -96,7 +91,6 @@ public class ConsumptionConsumeParamsTest : TestBase
             Dimensions = null,
             IdempotencyKey = null,
             ResourceID = null,
-            IdempotencyKeyValue = null,
             XAccountID = null,
             XEnvironmentID = null,
         };
@@ -109,8 +103,6 @@ public class ConsumptionConsumeParamsTest : TestBase
         Assert.False(parameters.RawBodyData.ContainsKey("idempotencyKey"));
         Assert.Null(parameters.ResourceID);
         Assert.False(parameters.RawBodyData.ContainsKey("resourceId"));
-        Assert.Null(parameters.IdempotencyKeyValue);
-        Assert.False(parameters.RawHeaderData.ContainsKey("Idempotency-Key"));
         Assert.Null(parameters.XAccountID);
         Assert.False(parameters.RawHeaderData.ContainsKey("X-ACCOUNT-ID"));
         Assert.Null(parameters.XEnvironmentID);
@@ -143,14 +135,12 @@ public class ConsumptionConsumeParamsTest : TestBase
             Amount = 1,
             CurrencyID = "currencyId",
             CustomerID = "customerId",
-            IdempotencyKeyValue = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };
 
         parameters.AddHeadersToRequest(requestMessage, new() { ApiKey = "My API Key" });
 
-        Assert.Equal(["Idempotency-Key"], requestMessage.Headers.GetValues("Idempotency-Key"));
         Assert.Equal(["X-ACCOUNT-ID"], requestMessage.Headers.GetValues("X-ACCOUNT-ID"));
         Assert.Equal(["X-ENVIRONMENT-ID"], requestMessage.Headers.GetValues("X-ENVIRONMENT-ID"));
     }
@@ -167,7 +157,6 @@ public class ConsumptionConsumeParamsTest : TestBase
             Dimensions = new Dictionary<string, Dimension>() { { "foo", "string" } },
             IdempotencyKey = "x",
             ResourceID = "resourceId",
-            IdempotencyKeyValue = "Idempotency-Key",
             XAccountID = "X-ACCOUNT-ID",
             XEnvironmentID = "X-ENVIRONMENT-ID",
         };

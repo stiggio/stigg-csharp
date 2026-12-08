@@ -28,6 +28,7 @@ public sealed class V1Service : IV1Service
         _client = client;
 
         _withRawResponse = new(() => new V1ServiceWithRawResponse(client.WithRawResponse));
+        _plans = new(() => new PlanService(client));
         _customers = new(() => new CustomerService(client));
         _subscriptions = new(() => new SubscriptionService(client));
         _coupons = new(() => new CouponService(client));
@@ -35,11 +36,16 @@ public sealed class V1Service : IV1Service
         _credits = new(() => new CreditService(client));
         _features = new(() => new FeatureService(client));
         _addons = new(() => new AddonService(client));
-        _plans = new(() => new PlanService(client));
         _usage = new(() => new UsageService(client));
         _products = new(() => new ProductService(client));
         _contracts = new(() => new ContractService(client));
         _entityTypes = new(() => new EntityTypeService(client));
+    }
+
+    readonly Lazy<IPlanService> _plans;
+    public IPlanService Plans
+    {
+        get { return _plans.Value; }
     }
 
     readonly Lazy<ICustomerService> _customers;
@@ -84,12 +90,6 @@ public sealed class V1Service : IV1Service
         get { return _addons.Value; }
     }
 
-    readonly Lazy<IPlanService> _plans;
-    public IPlanService Plans
-    {
-        get { return _plans.Value; }
-    }
-
     readonly Lazy<IUsageService> _usage;
     public IUsageService Usage
     {
@@ -130,6 +130,7 @@ public sealed class V1ServiceWithRawResponse : IV1ServiceWithRawResponse
     {
         _client = client;
 
+        _plans = new(() => new PlanServiceWithRawResponse(client));
         _customers = new(() => new CustomerServiceWithRawResponse(client));
         _subscriptions = new(() => new SubscriptionServiceWithRawResponse(client));
         _coupons = new(() => new CouponServiceWithRawResponse(client));
@@ -137,11 +138,16 @@ public sealed class V1ServiceWithRawResponse : IV1ServiceWithRawResponse
         _credits = new(() => new CreditServiceWithRawResponse(client));
         _features = new(() => new FeatureServiceWithRawResponse(client));
         _addons = new(() => new AddonServiceWithRawResponse(client));
-        _plans = new(() => new PlanServiceWithRawResponse(client));
         _usage = new(() => new UsageServiceWithRawResponse(client));
         _products = new(() => new ProductServiceWithRawResponse(client));
         _contracts = new(() => new ContractServiceWithRawResponse(client));
         _entityTypes = new(() => new EntityTypeServiceWithRawResponse(client));
+    }
+
+    readonly Lazy<IPlanServiceWithRawResponse> _plans;
+    public IPlanServiceWithRawResponse Plans
+    {
+        get { return _plans.Value; }
     }
 
     readonly Lazy<ICustomerServiceWithRawResponse> _customers;
@@ -184,12 +190,6 @@ public sealed class V1ServiceWithRawResponse : IV1ServiceWithRawResponse
     public IAddonServiceWithRawResponse Addons
     {
         get { return _addons.Value; }
-    }
-
-    readonly Lazy<IPlanServiceWithRawResponse> _plans;
-    public IPlanServiceWithRawResponse Plans
-    {
-        get { return _plans.Value; }
     }
 
     readonly Lazy<IUsageServiceWithRawResponse> _usage;

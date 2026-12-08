@@ -1,26 +1,26 @@
 using System.Text.Json;
 using Stigg.Client.Exceptions;
-using Stigg.Client.Models.V1.Customers;
 using Stigg.Client.Models.V1.Customers.Entities;
+using Stigg.Client.Models.V1.Customers.PaymentMethod;
 using Stigg.Client.Models.V1.Events;
 using Stigg.Client.Models.V1.Events.Beta.Customers;
+using Stigg.Client.Models.V1.Plans;
 using Stigg.Client.Models.V2.Usage;
 using Addons = Stigg.Client.Models.V1.Addons;
+using AddonsEntitlements = Stigg.Client.Models.V1.Addons.Entitlements;
 using Contracts = Stigg.Client.Models.V1.Contracts;
 using Coupons = Stigg.Client.Models.V1.Coupons;
 using Credits = Stigg.Client.Models.V1.Credits;
 using CustomCurrencies = Stigg.Client.Models.V1.Credits.CustomCurrencies;
+using Customers = Stigg.Client.Models.V1.Customers;
 using CustomersEntitlements = Stigg.Client.Models.V1Beta.Customers.Entitlements;
 using Entities = Stigg.Client.Models.V1Beta.Customers.Entities;
-using Entitlements = Stigg.Client.Models.V1.Addons.Entitlements;
+using Entitlements = Stigg.Client.Models.V1.Plans.Entitlements;
 using EntityTypes = Stigg.Client.Models.V1.EntityTypes;
 using Features = Stigg.Client.Models.V1.Features;
 using Governance = Stigg.Client.Models.V1Beta.Customers.Governance;
 using Grants = Stigg.Client.Models.V1.Credits.Grants;
 using Integrations = Stigg.Client.Models.V1.Customers.Integrations;
-using PaymentMethod = Stigg.Client.Models.V1.Customers.PaymentMethod;
-using Plans = Stigg.Client.Models.V1.Plans;
-using PlansEntitlements = Stigg.Client.Models.V1.Plans.Entitlements;
 using Products = Stigg.Client.Models.V1.Products;
 using PromotionalEntitlements = Stigg.Client.Models.V1.Customers.PromotionalEntitlements;
 using Reservations = Stigg.Client.Models.V1.Credits.Reservations;
@@ -47,52 +47,226 @@ public abstract record class ModelBase
         Converters =
         {
             new FrozenDictionaryConverterFactory(),
-            new ApiEnumConverter<string, DataVendorIdentifier>(),
-            new ApiEnumConverter<string, CustomerResponseDataBillingCurrency>(),
-            new ApiEnumConverter<string, CustomerResponseDataCouponID>(),
-            new ApiEnumConverter<string, CustomerResponseDataDefaultPaymentMethodType>(),
-            new ApiEnumConverter<string, CustomerResponseDataIntegrationVendorIdentifier>(),
-            new ApiEnumConverter<string, CustomerResponseDataPassthroughZuoraCurrency>(),
-            new ApiEnumConverter<string, CustomerListResponseBillingCurrency>(),
-            new ApiEnumConverter<string, CustomerListResponseCouponID>(),
-            new ApiEnumConverter<string, CustomerListResponseDefaultPaymentMethodType>(),
-            new ApiEnumConverter<string, CustomerListResponseIntegrationVendorIdentifier>(),
-            new ApiEnumConverter<string, CustomerListResponsePassthroughZuoraCurrency>(),
-            new ApiEnumConverter<string, AccessDeniedReason>(),
-            new ApiEnumConverter<string, FeatureStatus>(),
-            new ApiEnumConverter<string, FeatureType>(),
-            new ApiEnumConverter<string, ResetPeriod>(),
-            new ApiEnumConverter<string, CreditAccessDeniedReason>(),
+            new ApiEnumConverter<string, DataDefaultTrialConfigUnits>(),
+            new ApiEnumConverter<string, DataDefaultTrialConfigTrialEndBehavior>(),
+            new ApiEnumConverter<string, Type>(),
+            new ApiEnumConverter<string, DataPricingType>(),
+            new ApiEnumConverter<string, DataStatus>(),
+            new ApiEnumConverter<string, PlanListResponseDefaultTrialConfigUnits>(),
+            new ApiEnumConverter<string, PlanListResponseDefaultTrialConfigTrialEndBehavior>(),
+            new ApiEnumConverter<string, PlanListResponseEntitlementType>(),
+            new ApiEnumConverter<string, PlanListResponsePricingType>(),
+            new ApiEnumConverter<string, PlanListResponseStatus>(),
+            new ApiEnumConverter<string, PlanListChargesResponseBillingCadence>(),
+            new ApiEnumConverter<string, PlanListChargesResponseBillingModel>(),
+            new ApiEnumConverter<string, PlanListChargesResponseBillingPeriod>(),
+            new ApiEnumConverter<string, PlanListChargesResponseCreditGrantCadence>(),
+            new ApiEnumConverter<string, PlanListChargesResponsePriceCurrency>(),
+            new ApiEnumConverter<string, PlanListChargesResponseTierFlatPriceCurrency>(),
+            new ApiEnumConverter<string, PlanListChargesResponseTierUnitPriceCurrency>(),
+            new ApiEnumConverter<string, PlanListChargesResponseTiersMode>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponseBillingCadence>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponseBillingModel>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponseBillingPeriod>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponseCreditGrantCadence>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponsePriceCurrency>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponseTierFlatPriceCurrency>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponseTierUnitPriceCurrency>(),
+            new ApiEnumConverter<string, PlanListOverageChargesResponseTiersMode>(),
+            new ApiEnumConverter<string, Units>(),
+            new ApiEnumConverter<string, TrialEndBehavior>(),
+            new ApiEnumConverter<string, PricingType>(),
             new ApiEnumConverter<string, Status>(),
-            new ApiEnumConverter<string, BillingState>(),
-            new ApiEnumConverter<string, LatestInvoiceStatus>(),
-            new ApiEnumConverter<string, BillingReason>(),
-            new ApiEnumConverter<string, AmountCurrency>(),
-            new ApiEnumConverter<string, State>(),
-            new ApiEnumConverter<string, CustomerListInvoicesResponseState>(),
+            new ApiEnumConverter<string, ChargesPricingType>(),
+            new ApiEnumConverter<string, BillingPeriod>(),
+            new ApiEnumConverter<string, Currency>(),
+            new ApiEnumConverter<string, OverageBillingPeriod>(),
+            new ApiEnumConverter<string, PricePeriodBillingPeriod>(),
+            new ApiEnumConverter<string, CreditGrantCadence>(),
+            new ApiEnumConverter<string, PriceCurrency>(),
+            new ApiEnumConverter<string, FlatPriceCurrency>(),
+            new ApiEnumConverter<string, UnitPriceCurrency>(),
+            new ApiEnumConverter<string, Cadence>(),
+            new ApiEnumConverter<string, AccordingTo>(),
+            new ApiEnumConverter<string, ResetPeriod>(),
+            new ApiEnumConverter<string, WeeklyResetPeriodConfigurationAccordingTo>(),
+            new ApiEnumConverter<string, YearlyResetPeriodConfigurationAccordingTo>(),
+            new ApiEnumConverter<string, BillingModel>(),
+            new ApiEnumConverter<string, PricingModelPricePeriodBillingPeriod>(),
+            new ApiEnumConverter<string, PricingModelPricePeriodCreditGrantCadence>(),
+            new ApiEnumConverter<string, PricingModelPricePeriodPriceCurrency>(),
+            new ApiEnumConverter<string, PricingModelPricePeriodTierFlatPriceCurrency>(),
+            new ApiEnumConverter<string, PricingModelPricePeriodTierUnitPriceCurrency>(),
+            new ApiEnumConverter<string, BillingCadence>(),
+            new ApiEnumConverter<string, PricingModelMonthlyResetPeriodConfigurationAccordingTo>(),
+            new ApiEnumConverter<string, PricingModelResetPeriod>(),
+            new ApiEnumConverter<string, TiersMode>(),
+            new ApiEnumConverter<string, PricingModelWeeklyResetPeriodConfigurationAccordingTo>(),
+            new ApiEnumConverter<string, PricingModelYearlyResetPeriodConfigurationAccordingTo>(),
+            new ApiEnumConverter<string, PlanUpdateParamsDefaultTrialConfigUnits>(),
+            new ApiEnumConverter<string, PlanUpdateParamsDefaultTrialConfigTrialEndBehavior>(),
+            new ApiEnumConverter<string, PlanListParamsStatus>(),
+            new ApiEnumConverter<string, MigrationType>(),
+            new ApiEnumConverter<string, Entitlements::DataFeatureBehavior>(),
+            new ApiEnumConverter<string, Entitlements::DataFeatureHiddenFromWidget>(),
+            new ApiEnumConverter<string, Entitlements::DataFeatureResetPeriod>(),
+            new ApiEnumConverter<string, Entitlements::YearlyResetPeriodConfigAccordingTo>(),
+            new ApiEnumConverter<string, Entitlements::MonthlyResetPeriodConfigAccordingTo>(),
+            new ApiEnumConverter<string, Entitlements::WeeklyResetPeriodConfigAccordingTo>(),
+            new ApiEnumConverter<string, Entitlements::DataCreditBehavior>(),
+            new ApiEnumConverter<string, Entitlements::DataCreditCadence>(),
+            new ApiEnumConverter<string, Entitlements::DataCreditHiddenFromWidget>(),
             new ApiEnumConverter<
                 string,
-                CustomerRetrieveEntitlementsResponseDataAccessDeniedReason
+                Entitlements::EntitlementCreateResponseDataFeatureBehavior
             >(),
-            new ApiEnumConverter<string, EntitlementFeatureAccessDeniedReason>(),
-            new ApiEnumConverter<string, EntitlementFeatureFeatureFeatureStatus>(),
-            new ApiEnumConverter<string, EntitlementFeatureFeatureFeatureType>(),
-            new ApiEnumConverter<string, EntitlementFeatureResetPeriod>(),
-            new ApiEnumConverter<string, EntitlementCreditAccessDeniedReason>(),
-            new ApiEnumConverter<string, EntitlementCreditReservationStatus>(),
-            new ApiEnumConverter<string, BillingCurrency>(),
-            new ApiEnumConverter<string, CouponID>(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataFeatureHiddenFromWidget
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataFeatureResetPeriod
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataCreditBehavior
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataCreditCadence
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementCreateResponseDataCreditHiddenFromWidget
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementListResponseDataFeatureBehavior
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementListResponseDataFeatureHiddenFromWidget
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementListResponseDataFeatureResetPeriod
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
+            >(),
+            new ApiEnumConverter<string, Entitlements::EntitlementListResponseDataCreditBehavior>(),
+            new ApiEnumConverter<string, Entitlements::EntitlementListResponseDataCreditCadence>(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::EntitlementListResponseDataCreditHiddenFromWidget
+            >(),
+            new ApiEnumConverter<string, Entitlements::Behavior>(),
+            new ApiEnumConverter<string, Entitlements::HiddenFromWidget>(),
+            new ApiEnumConverter<string, Entitlements::AccordingTo>(),
+            new ApiEnumConverter<string, Entitlements::ResetPeriod>(),
+            new ApiEnumConverter<string, Entitlements::WeeklyResetPeriodConfigurationAccordingTo>(),
+            new ApiEnumConverter<string, Entitlements::YearlyResetPeriodConfigurationAccordingTo>(),
+            new ApiEnumConverter<string, Entitlements::Cadence>(),
+            new ApiEnumConverter<string, Entitlements::CreditBehavior>(),
+            new ApiEnumConverter<string, Entitlements::CreditHiddenFromWidget>(),
+            new ApiEnumConverter<string, Entitlements::BodyFeatureBehavior>(),
+            new ApiEnumConverter<string, Entitlements::BodyFeatureHiddenFromWidget>(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::BodyFeatureMonthlyResetPeriodConfigurationAccordingTo
+            >(),
+            new ApiEnumConverter<string, Entitlements::BodyFeatureResetPeriod>(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::BodyFeatureWeeklyResetPeriodConfigurationAccordingTo
+            >(),
+            new ApiEnumConverter<
+                string,
+                Entitlements::BodyFeatureYearlyResetPeriodConfigurationAccordingTo
+            >(),
+            new ApiEnumConverter<string, Entitlements::BodyCreditBehavior>(),
+            new ApiEnumConverter<string, Entitlements::BodyCreditCadence>(),
+            new ApiEnumConverter<string, Entitlements::BodyCreditHiddenFromWidget>(),
+            new ApiEnumConverter<string, Customers::DataVendorIdentifier>(),
+            new ApiEnumConverter<string, Customers::CustomerResponseDataBillingCurrency>(),
+            new ApiEnumConverter<string, Customers::CustomerResponseDataCouponID>(),
+            new ApiEnumConverter<string, Customers::CustomerResponseDataDefaultPaymentMethodType>(),
+            new ApiEnumConverter<
+                string,
+                Customers::CustomerResponseDataIntegrationVendorIdentifier
+            >(),
+            new ApiEnumConverter<string, Customers::CustomerResponseDataPassthroughZuoraCurrency>(),
+            new ApiEnumConverter<string, Customers::CustomerListResponseBillingCurrency>(),
+            new ApiEnumConverter<string, Customers::CustomerListResponseCouponID>(),
+            new ApiEnumConverter<string, Customers::CustomerListResponseDefaultPaymentMethodType>(),
+            new ApiEnumConverter<
+                string,
+                Customers::CustomerListResponseIntegrationVendorIdentifier
+            >(),
+            new ApiEnumConverter<string, Customers::CustomerListResponsePassthroughZuoraCurrency>(),
+            new ApiEnumConverter<string, Customers::AccessDeniedReason>(),
+            new ApiEnumConverter<string, Customers::FeatureStatus>(),
+            new ApiEnumConverter<string, Customers::FeatureType>(),
+            new ApiEnumConverter<string, Customers::ResetPeriod>(),
+            new ApiEnumConverter<string, Customers::CreditAccessDeniedReason>(),
+            new ApiEnumConverter<string, Customers::Status>(),
+            new ApiEnumConverter<string, Customers::BillingState>(),
+            new ApiEnumConverter<string, Customers::LatestInvoiceStatus>(),
+            new ApiEnumConverter<string, Customers::BillingReason>(),
+            new ApiEnumConverter<string, Customers::AmountCurrency>(),
+            new ApiEnumConverter<string, Customers::State>(),
+            new ApiEnumConverter<string, Customers::CustomerListInvoicesResponseState>(),
+            new ApiEnumConverter<
+                string,
+                Customers::CustomerRetrieveEntitlementsResponseDataAccessDeniedReason
+            >(),
+            new ApiEnumConverter<string, Customers::EntitlementFeatureAccessDeniedReason>(),
+            new ApiEnumConverter<string, Customers::EntitlementFeatureFeatureFeatureStatus>(),
+            new ApiEnumConverter<string, Customers::EntitlementFeatureFeatureFeatureType>(),
+            new ApiEnumConverter<string, Customers::EntitlementFeatureResetPeriod>(),
+            new ApiEnumConverter<string, Customers::EntitlementCreditAccessDeniedReason>(),
+            new ApiEnumConverter<string, Customers::EntitlementCreditReservationStatus>(),
+            new ApiEnumConverter<string, Customers::BillingCurrency>(),
+            new ApiEnumConverter<string, Customers::CouponID>(),
+            new ApiEnumConverter<string, Customers::VendorIdentifier>(),
+            new ApiEnumConverter<string, Customers::Currency>(),
+            new ApiEnumConverter<string, Customers::OrderBy>(),
+            new ApiEnumConverter<string, Customers::OrderDir>(),
+            new ApiEnumConverter<string, Customers::CustomerProvisionParamsBillingCurrency>(),
+            new ApiEnumConverter<string, Customers::CustomerProvisionParamsCouponID>(),
+            new ApiEnumConverter<string, Customers::Type>(),
+            new ApiEnumConverter<
+                string,
+                Customers::CustomerProvisionParamsIntegrationVendorIdentifier
+            >(),
+            new ApiEnumConverter<
+                string,
+                Customers::CustomerProvisionParamsPassthroughZuoraCurrency
+            >(),
             new ApiEnumConverter<string, VendorIdentifier>(),
-            new ApiEnumConverter<string, Currency>(),
-            new ApiEnumConverter<string, OrderBy>(),
-            new ApiEnumConverter<string, OrderDir>(),
-            new ApiEnumConverter<string, CustomerProvisionParamsBillingCurrency>(),
-            new ApiEnumConverter<string, CustomerProvisionParamsCouponID>(),
-            new ApiEnumConverter<string, Type>(),
-            new ApiEnumConverter<string, CustomerProvisionParamsIntegrationVendorIdentifier>(),
-            new ApiEnumConverter<string, CustomerProvisionParamsPassthroughZuoraCurrency>(),
-            new ApiEnumConverter<string, PaymentMethod::VendorIdentifier>(),
-            new ApiEnumConverter<string, PaymentMethod::BillingCurrency>(),
+            new ApiEnumConverter<string, BillingCurrency>(),
             new ApiEnumConverter<string, PromotionalEntitlements::DataPeriod>(),
             new ApiEnumConverter<string, PromotionalEntitlements::DataResetPeriod>(),
             new ApiEnumConverter<
@@ -556,303 +730,120 @@ public abstract record class ModelBase
             new ApiEnumConverter<string, Addons::AddonUpdateParamsStatus>(),
             new ApiEnumConverter<string, Addons::AddonListParamsStatus>(),
             new ApiEnumConverter<string, Addons::MigrationType>(),
-            new ApiEnumConverter<string, Entitlements::DataFeatureBehavior>(),
-            new ApiEnumConverter<string, Entitlements::DataFeatureHiddenFromWidget>(),
-            new ApiEnumConverter<string, Entitlements::DataFeatureResetPeriod>(),
-            new ApiEnumConverter<string, Entitlements::YearlyResetPeriodConfigAccordingTo>(),
-            new ApiEnumConverter<string, Entitlements::MonthlyResetPeriodConfigAccordingTo>(),
-            new ApiEnumConverter<string, Entitlements::WeeklyResetPeriodConfigAccordingTo>(),
-            new ApiEnumConverter<string, Entitlements::DataCreditBehavior>(),
-            new ApiEnumConverter<string, Entitlements::DataCreditCadence>(),
-            new ApiEnumConverter<string, Entitlements::DataCreditHiddenFromWidget>(),
+            new ApiEnumConverter<string, AddonsEntitlements::DataFeatureBehavior>(),
+            new ApiEnumConverter<string, AddonsEntitlements::DataFeatureHiddenFromWidget>(),
+            new ApiEnumConverter<string, AddonsEntitlements::DataFeatureResetPeriod>(),
+            new ApiEnumConverter<string, AddonsEntitlements::YearlyResetPeriodConfigAccordingTo>(),
+            new ApiEnumConverter<string, AddonsEntitlements::MonthlyResetPeriodConfigAccordingTo>(),
+            new ApiEnumConverter<string, AddonsEntitlements::WeeklyResetPeriodConfigAccordingTo>(),
+            new ApiEnumConverter<string, AddonsEntitlements::DataCreditBehavior>(),
+            new ApiEnumConverter<string, AddonsEntitlements::DataCreditCadence>(),
+            new ApiEnumConverter<string, AddonsEntitlements::DataCreditHiddenFromWidget>(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataFeatureBehavior
+                AddonsEntitlements::EntitlementCreateResponseDataFeatureBehavior
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataFeatureHiddenFromWidget
+                AddonsEntitlements::EntitlementCreateResponseDataFeatureHiddenFromWidget
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataFeatureResetPeriod
+                AddonsEntitlements::EntitlementCreateResponseDataFeatureResetPeriod
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
+                AddonsEntitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
+                AddonsEntitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
+                AddonsEntitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataCreditBehavior
+                AddonsEntitlements::EntitlementCreateResponseDataCreditBehavior
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataCreditCadence
+                AddonsEntitlements::EntitlementCreateResponseDataCreditCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementCreateResponseDataCreditHiddenFromWidget
+                AddonsEntitlements::EntitlementCreateResponseDataCreditHiddenFromWidget
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementListResponseDataFeatureBehavior
+                AddonsEntitlements::EntitlementListResponseDataFeatureBehavior
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementListResponseDataFeatureHiddenFromWidget
+                AddonsEntitlements::EntitlementListResponseDataFeatureHiddenFromWidget
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementListResponseDataFeatureResetPeriod
+                AddonsEntitlements::EntitlementListResponseDataFeatureResetPeriod
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
+                AddonsEntitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
+                AddonsEntitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
-            >(),
-            new ApiEnumConverter<string, Entitlements::EntitlementListResponseDataCreditBehavior>(),
-            new ApiEnumConverter<string, Entitlements::EntitlementListResponseDataCreditCadence>(),
-            new ApiEnumConverter<
-                string,
-                Entitlements::EntitlementListResponseDataCreditHiddenFromWidget
-            >(),
-            new ApiEnumConverter<string, Entitlements::Behavior>(),
-            new ApiEnumConverter<string, Entitlements::HiddenFromWidget>(),
-            new ApiEnumConverter<string, Entitlements::AccordingTo>(),
-            new ApiEnumConverter<string, Entitlements::ResetPeriod>(),
-            new ApiEnumConverter<string, Entitlements::WeeklyResetPeriodConfigurationAccordingTo>(),
-            new ApiEnumConverter<string, Entitlements::YearlyResetPeriodConfigurationAccordingTo>(),
-            new ApiEnumConverter<string, Entitlements::Cadence>(),
-            new ApiEnumConverter<string, Entitlements::CreditBehavior>(),
-            new ApiEnumConverter<string, Entitlements::CreditHiddenFromWidget>(),
-            new ApiEnumConverter<string, Entitlements::BodyFeatureBehavior>(),
-            new ApiEnumConverter<string, Entitlements::BodyFeatureHiddenFromWidget>(),
-            new ApiEnumConverter<
-                string,
-                Entitlements::BodyFeatureMonthlyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<string, Entitlements::BodyFeatureResetPeriod>(),
-            new ApiEnumConverter<
-                string,
-                Entitlements::BodyFeatureWeeklyResetPeriodConfigurationAccordingTo
+                AddonsEntitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                Entitlements::BodyFeatureYearlyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<string, Entitlements::BodyCreditBehavior>(),
-            new ApiEnumConverter<string, Entitlements::BodyCreditCadence>(),
-            new ApiEnumConverter<string, Entitlements::BodyCreditHiddenFromWidget>(),
-            new ApiEnumConverter<string, Plans::DataDefaultTrialConfigUnits>(),
-            new ApiEnumConverter<string, Plans::DataDefaultTrialConfigTrialEndBehavior>(),
-            new ApiEnumConverter<string, Plans::Type>(),
-            new ApiEnumConverter<string, Plans::DataPricingType>(),
-            new ApiEnumConverter<string, Plans::DataStatus>(),
-            new ApiEnumConverter<string, Plans::PlanListResponseDefaultTrialConfigUnits>(),
-            new ApiEnumConverter<
-                string,
-                Plans::PlanListResponseDefaultTrialConfigTrialEndBehavior
-            >(),
-            new ApiEnumConverter<string, Plans::PlanListResponseEntitlementType>(),
-            new ApiEnumConverter<string, Plans::PlanListResponsePricingType>(),
-            new ApiEnumConverter<string, Plans::PlanListResponseStatus>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponseBillingCadence>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponseBillingModel>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponseBillingPeriod>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponseCreditGrantCadence>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponsePriceCurrency>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponseTierFlatPriceCurrency>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponseTierUnitPriceCurrency>(),
-            new ApiEnumConverter<string, Plans::PlanListChargesResponseTiersMode>(),
-            new ApiEnumConverter<string, Plans::PlanListOverageChargesResponseBillingCadence>(),
-            new ApiEnumConverter<string, Plans::PlanListOverageChargesResponseBillingModel>(),
-            new ApiEnumConverter<string, Plans::PlanListOverageChargesResponseBillingPeriod>(),
-            new ApiEnumConverter<string, Plans::PlanListOverageChargesResponseCreditGrantCadence>(),
-            new ApiEnumConverter<string, Plans::PlanListOverageChargesResponsePriceCurrency>(),
-            new ApiEnumConverter<
-                string,
-                Plans::PlanListOverageChargesResponseTierFlatPriceCurrency
+                AddonsEntitlements::EntitlementListResponseDataCreditBehavior
             >(),
             new ApiEnumConverter<
                 string,
-                Plans::PlanListOverageChargesResponseTierUnitPriceCurrency
-            >(),
-            new ApiEnumConverter<string, Plans::PlanListOverageChargesResponseTiersMode>(),
-            new ApiEnumConverter<string, Plans::Units>(),
-            new ApiEnumConverter<string, Plans::TrialEndBehavior>(),
-            new ApiEnumConverter<string, Plans::PricingType>(),
-            new ApiEnumConverter<string, Plans::Status>(),
-            new ApiEnumConverter<string, Plans::ChargesPricingType>(),
-            new ApiEnumConverter<string, Plans::BillingPeriod>(),
-            new ApiEnumConverter<string, Plans::Currency>(),
-            new ApiEnumConverter<string, Plans::OverageBillingPeriod>(),
-            new ApiEnumConverter<string, Plans::PricePeriodBillingPeriod>(),
-            new ApiEnumConverter<string, Plans::CreditGrantCadence>(),
-            new ApiEnumConverter<string, Plans::PriceCurrency>(),
-            new ApiEnumConverter<string, Plans::FlatPriceCurrency>(),
-            new ApiEnumConverter<string, Plans::UnitPriceCurrency>(),
-            new ApiEnumConverter<string, Plans::Cadence>(),
-            new ApiEnumConverter<string, Plans::AccordingTo>(),
-            new ApiEnumConverter<string, Plans::ResetPeriod>(),
-            new ApiEnumConverter<string, Plans::WeeklyResetPeriodConfigurationAccordingTo>(),
-            new ApiEnumConverter<string, Plans::YearlyResetPeriodConfigurationAccordingTo>(),
-            new ApiEnumConverter<string, Plans::BillingModel>(),
-            new ApiEnumConverter<string, Plans::PricingModelPricePeriodBillingPeriod>(),
-            new ApiEnumConverter<string, Plans::PricingModelPricePeriodCreditGrantCadence>(),
-            new ApiEnumConverter<string, Plans::PricingModelPricePeriodPriceCurrency>(),
-            new ApiEnumConverter<string, Plans::PricingModelPricePeriodTierFlatPriceCurrency>(),
-            new ApiEnumConverter<string, Plans::PricingModelPricePeriodTierUnitPriceCurrency>(),
-            new ApiEnumConverter<string, Plans::BillingCadence>(),
-            new ApiEnumConverter<
-                string,
-                Plans::PricingModelMonthlyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<string, Plans::PricingModelResetPeriod>(),
-            new ApiEnumConverter<string, Plans::TiersMode>(),
-            new ApiEnumConverter<
-                string,
-                Plans::PricingModelWeeklyResetPeriodConfigurationAccordingTo
+                AddonsEntitlements::EntitlementListResponseDataCreditCadence
             >(),
             new ApiEnumConverter<
                 string,
-                Plans::PricingModelYearlyResetPeriodConfigurationAccordingTo
+                AddonsEntitlements::EntitlementListResponseDataCreditHiddenFromWidget
             >(),
-            new ApiEnumConverter<string, Plans::PlanUpdateParamsDefaultTrialConfigUnits>(),
+            new ApiEnumConverter<string, AddonsEntitlements::Behavior>(),
+            new ApiEnumConverter<string, AddonsEntitlements::HiddenFromWidget>(),
+            new ApiEnumConverter<string, AddonsEntitlements::AccordingTo>(),
+            new ApiEnumConverter<string, AddonsEntitlements::ResetPeriod>(),
             new ApiEnumConverter<
                 string,
-                Plans::PlanUpdateParamsDefaultTrialConfigTrialEndBehavior
-            >(),
-            new ApiEnumConverter<string, Plans::PlanListParamsStatus>(),
-            new ApiEnumConverter<string, Plans::MigrationType>(),
-            new ApiEnumConverter<string, PlansEntitlements::DataFeatureBehavior>(),
-            new ApiEnumConverter<string, PlansEntitlements::DataFeatureHiddenFromWidget>(),
-            new ApiEnumConverter<string, PlansEntitlements::DataFeatureResetPeriod>(),
-            new ApiEnumConverter<string, PlansEntitlements::YearlyResetPeriodConfigAccordingTo>(),
-            new ApiEnumConverter<string, PlansEntitlements::MonthlyResetPeriodConfigAccordingTo>(),
-            new ApiEnumConverter<string, PlansEntitlements::WeeklyResetPeriodConfigAccordingTo>(),
-            new ApiEnumConverter<string, PlansEntitlements::DataCreditBehavior>(),
-            new ApiEnumConverter<string, PlansEntitlements::DataCreditCadence>(),
-            new ApiEnumConverter<string, PlansEntitlements::DataCreditHiddenFromWidget>(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementCreateResponseDataFeatureBehavior
+                AddonsEntitlements::WeeklyResetPeriodConfigurationAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                PlansEntitlements::EntitlementCreateResponseDataFeatureHiddenFromWidget
+                AddonsEntitlements::YearlyResetPeriodConfigurationAccordingTo
+            >(),
+            new ApiEnumConverter<string, AddonsEntitlements::Cadence>(),
+            new ApiEnumConverter<string, AddonsEntitlements::CreditBehavior>(),
+            new ApiEnumConverter<string, AddonsEntitlements::CreditHiddenFromWidget>(),
+            new ApiEnumConverter<string, AddonsEntitlements::BodyFeatureBehavior>(),
+            new ApiEnumConverter<string, AddonsEntitlements::BodyFeatureHiddenFromWidget>(),
+            new ApiEnumConverter<
+                string,
+                AddonsEntitlements::BodyFeatureMonthlyResetPeriodConfigurationAccordingTo
+            >(),
+            new ApiEnumConverter<string, AddonsEntitlements::BodyFeatureResetPeriod>(),
+            new ApiEnumConverter<
+                string,
+                AddonsEntitlements::BodyFeatureWeeklyResetPeriodConfigurationAccordingTo
             >(),
             new ApiEnumConverter<
                 string,
-                PlansEntitlements::EntitlementCreateResponseDataFeatureResetPeriod
+                AddonsEntitlements::BodyFeatureYearlyResetPeriodConfigurationAccordingTo
             >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementCreateResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementCreateResponseDataCreditBehavior
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementCreateResponseDataCreditCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementCreateResponseDataCreditHiddenFromWidget
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataFeatureBehavior
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataFeatureHiddenFromWidget
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataFeatureResetPeriod
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationYearlyResetPeriodConfigAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationMonthlyResetPeriodConfigAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataFeatureResetPeriodConfigurationWeeklyResetPeriodConfigAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataCreditBehavior
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataCreditCadence
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::EntitlementListResponseDataCreditHiddenFromWidget
-            >(),
-            new ApiEnumConverter<string, PlansEntitlements::Behavior>(),
-            new ApiEnumConverter<string, PlansEntitlements::HiddenFromWidget>(),
-            new ApiEnumConverter<string, PlansEntitlements::AccordingTo>(),
-            new ApiEnumConverter<string, PlansEntitlements::ResetPeriod>(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::WeeklyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::YearlyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<string, PlansEntitlements::Cadence>(),
-            new ApiEnumConverter<string, PlansEntitlements::CreditBehavior>(),
-            new ApiEnumConverter<string, PlansEntitlements::CreditHiddenFromWidget>(),
-            new ApiEnumConverter<string, PlansEntitlements::BodyFeatureBehavior>(),
-            new ApiEnumConverter<string, PlansEntitlements::BodyFeatureHiddenFromWidget>(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::BodyFeatureMonthlyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<string, PlansEntitlements::BodyFeatureResetPeriod>(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::BodyFeatureWeeklyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<
-                string,
-                PlansEntitlements::BodyFeatureYearlyResetPeriodConfigurationAccordingTo
-            >(),
-            new ApiEnumConverter<string, PlansEntitlements::BodyCreditBehavior>(),
-            new ApiEnumConverter<string, PlansEntitlements::BodyCreditCadence>(),
-            new ApiEnumConverter<string, PlansEntitlements::BodyCreditHiddenFromWidget>(),
+            new ApiEnumConverter<string, AddonsEntitlements::BodyCreditBehavior>(),
+            new ApiEnumConverter<string, AddonsEntitlements::BodyCreditCadence>(),
+            new ApiEnumConverter<string, AddonsEntitlements::BodyCreditHiddenFromWidget>(),
             new ApiEnumConverter<string, Usage::WarningCode>(),
             new ApiEnumConverter<string, Usage::Warning>(),
             new ApiEnumConverter<string, Usage::Type>(),

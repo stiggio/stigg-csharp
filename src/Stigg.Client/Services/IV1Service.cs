@@ -24,6 +24,8 @@ public interface IV1Service
     /// </summary>
     IV1Service WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
+    IPlanService Plans { get; }
+
     ICustomerService Customers { get; }
 
     ISubscriptionService Subscriptions { get; }
@@ -37,8 +39,6 @@ public interface IV1Service
     IFeatureService Features { get; }
 
     IAddonService Addons { get; }
-
-    IPlanService Plans { get; }
 
     IUsageService Usage { get; }
 
@@ -62,6 +62,8 @@ public interface IV1ServiceWithRawResponse
     /// </summary>
     IV1ServiceWithRawResponse WithOptions(Func<ClientOptions, ClientOptions> modifier);
 
+    IPlanServiceWithRawResponse Plans { get; }
+
     ICustomerServiceWithRawResponse Customers { get; }
 
     ISubscriptionServiceWithRawResponse Subscriptions { get; }
@@ -75,8 +77,6 @@ public interface IV1ServiceWithRawResponse
     IFeatureServiceWithRawResponse Features { get; }
 
     IAddonServiceWithRawResponse Addons { get; }
-
-    IPlanServiceWithRawResponse Plans { get; }
 
     IUsageServiceWithRawResponse Usage { get; }
 

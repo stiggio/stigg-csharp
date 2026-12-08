@@ -321,24 +321,6 @@ public record class GrantCreateParams : ParamsBase
         }
     }
 
-    public string? IdempotencyKey
-    {
-        get
-        {
-            this._rawHeaderData.Freeze();
-            return this._rawHeaderData.GetNullableClass<string>("Idempotency-Key");
-        }
-        init
-        {
-            if (value == null)
-            {
-                return;
-            }
-
-            this._rawHeaderData.Set("Idempotency-Key", value);
-        }
-    }
-
     public string? XAccountID
     {
         get

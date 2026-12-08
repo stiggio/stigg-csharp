@@ -306,9 +306,9 @@ This can also be used to set a documented parameter to an undocumented or not ye
 ```csharp
 using System.Collections.Generic;
 using System.Text.Json;
-using Stigg.Client.Models.V1.Customers;
+using Stigg.Client.Models.V1.Plans;
 
-var parameters = CustomerImportParams.FromRawUnchecked
+var parameters = PlanCreateParams.FromRawUnchecked
 (
 
     rawHeaderData: new Dictionary<string, JsonElement>(),
@@ -316,7 +316,7 @@ var parameters = CustomerImportParams.FromRawUnchecked
     rawBodyData: new Dictionary<string, JsonElement>
     {
         {
-            "customers",
+            "id",
             JsonSerializer.SerializeToElement("custom value")
         }
     }
