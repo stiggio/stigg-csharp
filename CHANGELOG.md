@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.14.0](https://github.com/stiggio/stigg-csharp/compare/v0.13.4...v0.14.0) (2026-12-08)
+
+
+### Features
+
+* send an Idempotency-Key header on writes ([bd9b64c](https://github.com/stiggio/stigg-csharp/commit/bd9b64c0a1b22c396f980954a707d36ea685b0d2))
+
+
+### Bug Fixes
+
+* sync OpenAPI spec from stigg-api ([8490682](https://github.com/stiggio/stigg-csharp/commit/84906821912d2fd731531d53a6db182e089f8866))
+* sync OpenAPI spec from stigg-api ([61ea978](https://github.com/stiggio/stigg-csharp/commit/61ea9783a719b11b14d427a2e0830475a0b827a9))
+
 ## [0.13.4](https://github.com/stiggio/stigg-csharp/compare/v0.13.3...v0.13.4) (2026-12-03)
 
 
